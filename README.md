@@ -44,7 +44,7 @@ Zbudujesz mały program uruchamiany z terminala, który wczytuje dokumenty firmy
 
 5. Moduł przetwarzający:
    - funkcja `async process(document: Document) -> dict` symulująca wywołanie zewnętrznego API (`asyncio.sleep`, losowe albo zaplanowane `ConnectionError`),
-   - dekorator ponawiający wywołanie do `MAX_RETRIES` razy,
+   - ponawianie wywołania do `MAX_RETRIES` razy (pętla albo dekorator),
    - przetwarzanie wszystkich dokumentów równolegle przez `asyncio.gather`.
 
 6. Raport w pliku JSON (`OUTPUT_FILE`) z co najmniej: liczbą wczytanych dokumentów, listą błędów walidacji, listą faktur powyżej `AMOUNT_THRESHOLD`, listą nieopłaconych faktur po terminie, listą nieudanych przetworzeń i czasem działania.
